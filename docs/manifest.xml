@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appframework/manifest/v1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <!-- Add-in identity -->
+  <Id>b7e3f2a1-84c6-4d09-a53e-1f2c7b9d0e45</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>GestaltBI</ProviderName>
+
+  <!-- Default locale: en-US -->
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="GestaltBI Setup">
+    <Override Locale="it-IT" Value="Configurazione GestaltBI"/>
+  </DisplayName>
+  <Description DefaultValue="Infer a GestaltBI configuration from this workbook and download it as a zip.">
+    <Override Locale="it-IT" Value="Genera una configurazione GestaltBI da questo foglio e scaricala come zip."/>
+  </Description>
+
+  <!-- Icons -->
+  <IconUrl DefaultValue="https://gestaltbi.github.io/gestalt-excel/icons/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://gestaltbi.github.io/gestalt-excel/icons/icon-80.png"/>
+
+  <!-- Support URL -->
+  <SupportUrl DefaultValue="https://github.com/GestaltBI/gestalt-excel"/>
+
+  <!-- Allowed app domains -->
+  <AppDomains>
+    <AppDomain>gestaltbi.github.io</AppDomain>
+  </AppDomains>
+
+  <!-- Host: Excel Workbook only -->
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+
+  <!-- Default taskpane source -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://gestaltbi.github.io/gestalt-excel/taskpane.html"/>
+  </DefaultSettings>
+
+  <!-- Permissions -->
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <!-- VersionOverrides 1.0: ribbon button on Home tab -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+
+          <!-- Function file (required element; points to taskpane URL since no custom functions are used) -->
+          <FunctionFile resid="Taskpane.Url"/>
+
+          <!-- Extension point: Home tab ribbon -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="GestaltBI.Group1">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="GestaltBI.OpenTaskpane">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Supertip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <!-- Shared resources -->
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://gestaltbi.github.io/gestalt-excel/icons/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://gestaltbi.github.io/gestalt-excel/icons/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://gestaltbi.github.io/gestalt-excel/icons/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://gestaltbi.github.io/gestalt-excel/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="GestaltBI">
+          <bt:Override Locale="it-IT" Value="GestaltBI"/>
+        </bt:String>
+        <bt:String id="Button.Label" DefaultValue="GestaltBI Setup">
+          <bt:Override Locale="it-IT" Value="Configurazione GestaltBI"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Supertip" DefaultValue="Generate a GestaltBI configuration from this sheet">
+          <bt:Override Locale="it-IT" Value="Genera una configurazione GestaltBI da questo foglio"/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+
+  </VersionOverrides>
+
+</OfficeApp>
